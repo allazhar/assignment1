@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/allazhar/assignment1/library"
+	"github.com/allazhar/assignment1/shapes"
 )
 
 func main() {
@@ -18,7 +19,7 @@ func main() {
 		case 1:
 			lib.RunMenu()
 		case 2:
-			fmt.Println("Shapes not implemented yet.")
+			shapes.PrintShapes()
 		case 3:
 			fmt.Println("Company not implemented yet.")
 		case 4:
