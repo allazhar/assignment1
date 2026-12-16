@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 
+	"github.com/allazhar/assignment1/bank"
 	"github.com/allazhar/assignment1/company"
 	"github.com/allazhar/assignment1/library"
 	"github.com/allazhar/assignment1/shapes"
@@ -11,6 +12,11 @@ import (
 func main() {
 	lib := library.NewLibrary()
 	com := company.NewCompany()
+	acc := bank.BankAccount{
+		AccountNumber: 1001,
+		HolderName:    "Allazhar",
+		Balance:       0,
+	}
 	for {
 		fmt.Println("\n1 Library  2 Shapes  3 Company  4 Bank  0 Exit")
 		var choice int
@@ -25,7 +31,7 @@ func main() {
 		case 3:
 			com.RunMenu()
 		case 4:
-			fmt.Println("Bank not implemented yet.")
+			acc.RunMenu()
 		case 0:
 			fmt.Println("Bye!")
 			return
