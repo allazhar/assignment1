@@ -1,0 +1,33 @@
+package main
+
+import (
+	"fmt"
+
+	"github.com/allazhar/assignment1/library"
+)
+
+func main() {
+	lib := library.NewLibrary()
+	for {
+		fmt.Println("\n1 Library  2 Shapes  3 Company  4 Bank  0 Exit")
+		var choice int
+		fmt.Print("> ")
+		fmt.Scan(&choice)
+
+		switch choice {
+		case 1:
+			lib.RunMenu()
+		case 2:
+			fmt.Println("Shapes not implemented yet.")
+		case 3:
+			fmt.Println("Company not implemented yet.")
+		case 4:
+			fmt.Println("Bank not implemented yet.")
+		case 0:
+			fmt.Println("Bye!")
+			return
+		default:
+			fmt.Println("Wrong option")
+		}
+	}
+}
