@@ -29,3 +29,40 @@ func (l *Library) AddBook(b Book) error {
 }
 
 //L4
+func (l *Library) BorrowBook(id string) error {
+	book, exists := l.books[id]
+	if !exists {
+		return fmt.Errorf("book %s not founded", id)
+	}
+	if book.IsBorrowed {
+		return fmt.Errorf("book %s is already borrowed", id)
+	}
+	book.IsBorrowed = true
+	l.books[id] = book
+	return nil
+}
+
+//L5
+func (l *Library) ReturnBook(id string) error {
+	book, exists := l.books[id]
+	if !exists {
+		return fmt.Errorf("book %s not found", id)
+	}
+	if !book.IsBorrowed {
+		return fmt.Errorf("book %s is not borrowed", id)
+	}
+	book.IsBorrowed = false
+	l.books[id] = book
+	return nil
+}
+
+//L6
+func (l *Library) ListAvailableBooks() []Book {
+	available := make([]Book, 0)
+	for _, book := range l.books {
+		if !book.IsBorrowed {
+			available = append(available, book)
+		}
+	}
+	return available
+}
